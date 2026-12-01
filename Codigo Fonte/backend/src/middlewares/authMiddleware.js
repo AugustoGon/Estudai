@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { JWT_SECRET } from '../config/auth.js';
+import pool from '../config/database.js';
 
 export function authenticateToken(req, res, next) {
   const authHeader = req.headers['authorization'];
@@ -19,8 +20,25 @@ export function authenticateToken(req, res, next) {
         message: 'Token inválido ou expirado.',
       });
     }
-    req.user = decoded;
-    next();
+    // O perfil é lido do banco: o JWT pode estar desatualizado após a aprovação de monitor.
+    pool
+      .query('SELECT perfil FROM estudantes WHERE id_estudante = ?', [decoded.id])
+      .then(([rows]) => {
+        if (rows.length === 0) {
+          return res.status(401).json({
+            status: 'error',
+            message: 'Usuário não encontrado.',
+          });
+        }
+        req.user = { ...decoded, perfil: rows[0].perfil };
+        next();
+      })
+      .catch(() => {
+        res.status(500).json({
+          status: 'error',
+          message: 'Erro interno do servidor.',
+        });
+      });
   });
 }
 
