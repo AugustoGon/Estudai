@@ -19,7 +19,7 @@ agendamentoRoutes.get('/', authenticateToken, (req, res, next) => {
   next();
 }, listAgendamentos);
 
-agendamentoRoutes.get('/:id', authenticateToken, requireAgendamentoOwnershipOrMonitor, getAgendamento);
+agendamentoRoutes.get('/:id', authenticateToken, requireAgendamentoOwnershipOrMonitor(), getAgendamento);
 
 // Criar agendamento - ambos podem criar (ESTUDANTE só para si mesmo)
 agendamentoRoutes.post('/', authenticateToken, (req, res, next) => {
@@ -31,7 +31,7 @@ agendamentoRoutes.post('/', authenticateToken, (req, res, next) => {
 }, createAgendamento);
 
 // Atualizar agendamento - MONITOR pode atualizar qualquer, ESTUDANTE apenas próprio (status)
-agendamentoRoutes.put('/:id', authenticateToken, requireAgendamentoOwnershipOrMonitor, (req, res, next) => {
+agendamentoRoutes.put('/:id', authenticateToken, requireAgendamentoOwnershipOrMonitor(), (req, res, next) => {
   // ESTUDANTE só pode alterar status do próprio agendamento
   if (req.user.perfil === 'ESTUDANTE') {
     const allowedFields = ['status'];
@@ -49,6 +49,6 @@ agendamentoRoutes.put('/:id', authenticateToken, requireAgendamentoOwnershipOrMo
 }, updateAgendamento);
 
 // Excluir agendamento - MONITOR pode excluir qualquer, ESTUDANTE apenas próprio
-agendamentoRoutes.delete('/:id', authenticateToken, requireAgendamentoOwnershipOrMonitor, deleteAgendamento);
+agendamentoRoutes.delete('/:id', authenticateToken, requireAgendamentoOwnershipOrMonitor(), deleteAgendamento);
 
 export default agendamentoRoutes;

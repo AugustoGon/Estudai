@@ -35,7 +35,7 @@ function MonitorRequestsPage() {
       return;
     }
     try {
-      setActionLoading(id);
+      setActionLoading({ id, action: 'approve' });
       const response = await monitorRequestService.aprovar(id);
       if (response.status === 'ok') {
         setSolicitacoes(prev => prev.filter(s => s.id_estudante !== id));
@@ -56,7 +56,7 @@ function MonitorRequestsPage() {
       return;
     }
     try {
-      setActionLoading(id);
+      setActionLoading({ id, action: 'reject' });
       const response = await monitorRequestService.recusar(id);
       if (response.status === 'ok') {
         setSolicitacoes(prev => prev.filter(s => s.id_estudante !== id));
@@ -157,24 +157,41 @@ function MonitorRequestsPage() {
                             type="button"
                             className="btn btn-success"
                             onClick={() => aprovar(solicitacao.id_estudante)}
-                            disabled={actionLoading === solicitacao.id_estudante}
+                            disabled={actionLoading?.id === solicitacao.id_estudante}
                           >
-                            {actionLoading === solicitacao.id_estudante ? (
-                              '<span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>'
+                            {actionLoading?.id === solicitacao.id_estudante && actionLoading.action === 'approve' ? (
+                              <>
+                                <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                Aprovando...
+                              </>
                             ) : (
-                              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg> Aprovar'
+                              <>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                                  <path d="M20 6L9 17l-5-5"></path>
+                                </svg>
+                                {' '}Aprovar
+                              </>
                             )}
                           </button>
                           <button
                             type="button"
                             className="btn btn-danger"
                             onClick={() => recusar(solicitacao.id_estudante)}
-                            disabled={actionLoading === solicitacao.id_estudante}
+                            disabled={actionLoading?.id === solicitacao.id_estudante}
                           >
-                            {actionLoading === solicitacao.id_estudante ? (
-                              '<span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>'
+                            {actionLoading?.id === solicitacao.id_estudante && actionLoading.action === 'reject' ? (
+                              <>
+                                <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                Recusando...
+                              </>
                             ) : (
-                              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Recusar'
+                              <>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                                {' '}Recusar
+                              </>
                             )}
                           </button>
                         </div>

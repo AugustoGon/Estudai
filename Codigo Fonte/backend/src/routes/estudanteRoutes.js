@@ -16,7 +16,7 @@ const estudanteRoutes = Router();
 estudanteRoutes.get('/', authenticateToken, authorizeRoles('MONITOR'), listEstudantes);
 
 // Buscar estudante - MONITOR vê todos, ESTUDANTE vê apenas próprio
-estudanteRoutes.get('/:id', (req, res, next) => {
+estudanteRoutes.get('/:id', authenticateToken, (req, res, next) => {
   // Verificar se é MONITOR ou próprio usuário
   if (req.user.perfil === 'MONITOR') {
     return next();
@@ -32,7 +32,7 @@ estudanteRoutes.get('/:id', (req, res, next) => {
 }, getEstudante);
 
 // Atualizar estudante - MONITOR pode atualizar qualquer, ESTUDANTE apenas próprio
-estudanteRoutes.put('/:id', (req, res, next) => {
+estudanteRoutes.put('/:id', authenticateToken, (req, res, next) => {
   // Não permitir alterar perfil via esta rota
   if (req.body.perfil !== undefined) {
     return res.status(403).json({
@@ -54,6 +54,6 @@ estudanteRoutes.put('/:id', (req, res, next) => {
 }, updateEstudante);
 
 // Excluir estudante - apenas MONITOR
-estudanteRoutes.delete('/:id', authorizeRoles('MONITOR'), deleteEstudante);
+estudanteRoutes.delete('/:id', authenticateToken, authorizeRoles('MONITOR'), deleteEstudante);
 
 export default estudanteRoutes;
