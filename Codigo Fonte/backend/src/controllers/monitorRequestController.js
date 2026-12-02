@@ -14,7 +14,7 @@ export async function listMonitorRequests(req, res) {
     const [rows] = await pool.query(
       `SELECT id_estudante, nome, email, curso, semestre, solicitacao_monitor, data_cadastro 
        FROM estudantes 
-       WHERE solicitacao_monitor IN ('PENDENTE', 'APROVADO', 'RECUSADO')
+       WHERE solicitacao_monitor = 'PENDENTE'
        ORDER BY data_cadastro DESC`
     );
 
