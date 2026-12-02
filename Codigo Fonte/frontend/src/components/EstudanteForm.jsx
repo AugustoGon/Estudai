@@ -136,7 +136,7 @@ function EstudanteForm({ estudante, onSubmit, onCancel, loading }) {
 
         <div className="col-md-6">
           <label htmlFor="senha" className="form-label fw-medium">
-            Senha {isEdit ? '' : '<span className="text-danger">*</span>'}
+            Senha {!isEdit && <span className="text-danger">*</span>}
           </label>
           <input
             type="password"
@@ -199,7 +199,10 @@ function EstudanteForm({ estudante, onSubmit, onCancel, loading }) {
           disabled={loading}
         >
           {loading ? (
-            '<span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Salvando...'
+            <>
+              <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Salvando...
+            </>
           ) : isEdit ? (
             'Atualizar'
           ) : (

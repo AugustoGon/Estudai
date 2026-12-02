@@ -18,6 +18,9 @@ CREATE TABLE estudantes (
     senha VARCHAR(255) NOT NULL,
     curso VARCHAR(100) NOT NULL,
     semestre INT,
+    perfil ENUM('ESTUDANTE', 'MONITOR') NOT NULL DEFAULT 'ESTUDANTE',
+    solicitacao_monitor ENUM('NAO_SOLICITADO', 'PENDENTE', 'APROVADO', 'RECUSADO')
+        NOT NULL DEFAULT 'NAO_SOLICITADO',
     data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -92,3 +95,26 @@ CREATE TABLE agendamentos (
         REFERENCES monitorias(id_monitoria)
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- Contas de demonstração para desenvolvimento local
+INSERT IGNORE INTO estudantes
+    (nome, email, senha, curso, semestre, perfil, solicitacao_monitor)
+VALUES
+    (
+        'Estudante de Teste',
+        'estudante.teste@estudai.test',
+        '$2b$10$ZS/iMWErF2jVKNu6v2LwwuSwVbvQ4kKZcRd2XOa6S32PMqrLGpdc6',
+        'Curso de Teste',
+        1,
+        'ESTUDANTE',
+        'NAO_SOLICITADO'
+    ),
+    (
+        'Monitor de Teste',
+        'monitor.teste@estudai.test',
+        '$2b$10$UgXAy6bUY9U7Y9pZZc4BbeM.TE5FnH9ynYI/QOq.uZGd9lksnatq6',
+        'Curso de Teste',
+        1,
+        'MONITOR',
+        'APROVADO'
+    );
